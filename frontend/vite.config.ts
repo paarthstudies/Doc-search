@@ -1,0 +1,21 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+  server: {
+    port: 5173,
+    proxy: {
+      '/upload': 'http://127.0.0.1:8000',
+      '/chat': 'http://127.0.0.1:8000',
+      '/documents': 'http://127.0.0.1:8000',
+      '/select-document': 'http://127.0.0.1:8000',
+      '/clear-chat': 'http://127.0.0.1:8000',
+    },
+  },
+})
